@@ -7,16 +7,24 @@
     hx-confirm="{{ _('Replace the survey form? Mappers will receive the new version.') }}"
     class="wa-stack"
   >
-    <p class="ftm-hint">
+    <p id="update-form-help" class="ftm-hint">
       {{ _("Upload your edited form. Mappers receive it automatically and collected data is kept.
       Only include your survey questions, as Field-TM adds its own fields.") }}
     </p>
-    <input type="file" name="xlsform" accept=".xls,.xlsx" required />
+    <label for="update-survey-form-file">{{ _("Survey form") }}</label>
+    <input
+      id="update-survey-form-file"
+      type="file"
+      name="xlsform"
+      accept=".xls,.xlsx"
+      aria-describedby="update-form-help"
+      required
+    />
     <div>
       <wa-button type="submit" variant="neutral" appearance="outlined">
         {{ _("Update survey form") }}
       </wa-button>
     </div>
-    <div id="update-form-status"></div>
+    <div id="update-form-status" role="status" aria-live="polite"></div>
   </form>
 </wa-details>
